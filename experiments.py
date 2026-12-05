@@ -19,10 +19,10 @@ EXPERIMENTS = {
     "sensitivity_case": dict(datasets=CASE_STUDIES, models=SENS_MODELS, label=[0.0], feat=[0.0]),
 }
 
-SMALL_COST = {"SVM": 15, "RF": 200, "XGBoost": 110, "LightGBM": 25, "CatBoost": 450,
+SMALL_COST = {"XGBoost": 110, "LightGBM": 25, "CatBoost": 450,
               "NB": 5, "KNN": 6, "NF-RVFL": 12, "ANFIS": 350, "GBTSVM": 600,
               "TRKM": 15, "RVFL": 8, "IFRVFLC": 15, "RW-IFRVFL": 9}
-LARGE_COST = {"SVM": 420, "RF": 520, "XGBoost": 190, "LightGBM": 95, "CatBoost": 400,
+LARGE_COST = {"XGBoost": 190, "LightGBM": 95, "CatBoost": 400,
               "NB": 5, "KNN": 20, "NF-RVFL": 35, "ANFIS": 7200, "GBTSVM": 1020,
               "TRKM": 215, "RVFL": 30, "IFRVFLC": 400, "RW-IFRVFL": 60}
 WIDE = {"mushroom": 1.5, "adult": 1.0}

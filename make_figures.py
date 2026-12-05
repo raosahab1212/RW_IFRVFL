@@ -27,15 +27,15 @@ TOL = 1e-3
 NEW = "RW-IFRVFL"
 BASE = M.BASELINES
 MODELS = BASE + [NEW]
-NAME = {m: m for m in MODELS} | {"RF": "Random Forest"}
+NAME = {m: m for m in MODELS}
 DS = {"adult": "Adult", "australian": "Australian", "breast": "Breast", "diabetes": "Diabetes",
       "heart": "Heart", "horse-colic": "Horse-Colic", "ionosphere": "Ionosphere", "magic": "Magic",
       "mammographic": "Mammographic", "monk-2": "Monk-2", "mushroom": "Mushroom", "phoneme": "Phoneme",
       "pima": "Pima", "wisconsin": "Wisconsin", "halophilic": "Halophilic"}
 STYLE = {NEW: dict(color=BLUE, lw=2.0, zorder=5), "IFRVFLC": dict(color=ORANGE, lw=1.6, zorder=4),
-         "RVFL": dict(color=AQUA, lw=1.6, zorder=4), "SVM": dict(color=INK2, lw=1.3, ls="--", zorder=3)}
-NAMED = [NEW, "IFRVFLC", "RVFL", "SVM"]
-DOT = {NEW: BLUE, "IFRVFLC": ORANGE, "RVFL": AQUA, "SVM": INK2}
+         "RVFL": dict(color=AQUA, lw=1.6, zorder=4)}
+NAMED = [NEW, "IFRVFLC", "RVFL"]
+DOT = {NEW: BLUE, "IFRVFLC": ORANGE, "RVFL": AQUA}
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecolor": AXIS,
                      "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2,
@@ -130,7 +130,7 @@ def fig_cd(metric, name):
     t = per_dataset(clean, metric)
     ranks = t.rank(axis=1, ascending=False).mean().sort_values()
     k, n = len(ranks), len(t)
-    cd = 3.354 * np.sqrt(k * (k + 1) / (6 * n))
+    cd = 3.268 * np.sqrt(k * (k + 1) / (6 * n))
     fig, ax = plt.subplots(figsize=(7.2, 2.7))
     ax.set_xlim(1, k)
     ax.set_ylim(0, 1)
@@ -341,9 +341,9 @@ def fig_time():
         ax.scatter(gm[m], acc[m], s=42 if m in DOT else 30, color=DOT.get(m, MUTED), edgecolors="white",
                    linewidths=0.8, zorder=4 if m in DOT else 3)
     offsets = {m: (5, 0, "left") for m in MODELS}
-    offsets.update({"LightGBM": (5, 4, "left"), "RF": (5, -4, "left"), "CatBoost": (-5, 0, "right"),
+    offsets.update({"LightGBM": (5, 4, "left"), "CatBoost": (-5, 0, "right"),
                     "XGBoost": (5, -1, "left"), "IFRVFLC": (5, -5, "left"), "RVFL": (-5, 2, "right"),
-                    NEW: (5, 5, "left"), "NF-RVFL": (-5, -3, "right"), "SVM": (5, 3, "left")})
+                    NEW: (5, 5, "left"), "NF-RVFL": (-5, -3, "right")})
     for m in MODELS:
         dx, dy, ha = offsets[m]
         ax.annotate(NAME[m], (gm[m], acc[m]), xytext=(dx, dy), textcoords="offset points", ha=ha, va="center",

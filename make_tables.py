@@ -14,15 +14,15 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "paper")
 os.makedirs(OUT, exist_ok=True)
 TOL = 1e-3
 NEW = "RW-IFRVFL"
-BASE = ["SVM", "RF", "XGBoost", "LightGBM", "CatBoost", "NB", "KNN", "NF-RVFL", "ANFIS",
+BASE = ["XGBoost", "LightGBM", "CatBoost", "NB", "KNN", "NF-RVFL", "ANFIS",
         "GBTSVM", "TRKM", "RVFL", "IFRVFLC"]
 MODELS = BASE + [NEW]
-CITE = {"SVM": "SVM~\\cite{hearst1998}", "RF": "RF~\\cite{breiman2001}", "XGBoost": "XGBoost~\\cite{chen2016}",
+CITE = {"XGBoost": "XGBoost~\\cite{chen2016}",
         "LightGBM": "LightGBM~\\cite{ke2017}", "CatBoost": "CatBoost~\\cite{prokhorenkova2018}",
         "NB": "NB~\\cite{zhang2004}", "KNN": "KNN~\\cite{cunningham2021}", "NF-RVFL": "NF-RVFL~\\cite{Sajid2024}",
         "ANFIS": "ANFIS~\\cite{Jang1993}", "GBTSVM": "GBTSVM~\\cite{quadir2025}", "TRKM": "TRKM~\\cite{quadir2025trkm}",
         "RVFL": "RVFL~\\cite{Pao1992}", "IFRVFLC": "IFRVFLC~\\cite{Mishra2023}", NEW: "\\textbf{RW-IFRVFL}"}
-PLAIN = {m: m for m in MODELS} | {"RF": "Random Forest"}
+PLAIN = {m: m for m in MODELS}
 DS = {"adult": "Adult", "australian": "Australian", "breast": "Breast", "diabetes": "Diabetes",
       "heart": "Heart", "horse-colic": "Horse-Colic", "ionosphere": "Ionosphere", "magic": "Magic",
       "mammographic": "Mammographic", "monk-2": "Monk-2", "mushroom": "Mushroom", "phoneme": "Phoneme",
@@ -128,7 +128,7 @@ for metric, t, rk in [("accuracy", acc, acc_r), ("f1_macro", f1, f1_r), ("auc", 
     summary[metric] = dict(friedman_p=fr.pvalue, ranks=rk.mean(), holm=dict(zip(BASE, holm(ps))),
                            wtl={b: wtl(t[NEW], t[b]) for b in BASE})
 k, n = len(MODELS), len(acc)
-cd = 3.354 * np.sqrt(k * (k + 1) / (6 * n))
+cd = 3.268 * np.sqrt(k * (k + 1) / (6 * n))
 for b in BASE:
     cells = []
     for metric in ["accuracy", "f1_macro", "auc"]:

@@ -4,11 +4,9 @@ import io
 
 import numpy as np
 from sklearn.base import BaseEstimator, ClassifierMixin
-from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import ParameterGrid, ParameterSampler
 from sklearn.naive_bayes import GaussianNB
 from sklearn.neighbors import KNeighborsClassifier
-from sklearn.svm import SVC
 
 from gbtsvm import GBTSVMClassifier
 from rvfl_variants import EvidenceRVFL, FuzzyRVFL
@@ -99,11 +97,6 @@ ABL_SPACE = {"n_hidden": HIDDEN, "lam": [1e-4, 1e-3, 1e-2, 1e-1], "k": [3, 5, 7,
 INT_SPACE = {**RW_SPACE, "k": [3, 5, 9, 15]}
 
 REGISTRY = {
-    "SVM": (lambda **p: SVC(kernel="rbf", **p),
-            {"C": [0.01, 0.1, 1, 10, 100, 1000], "gamma": ["scale", 1e-3, 1e-2, 0.1, 1, 10]}),
-    "RF": (lambda **p: RandomForestClassifier(n_jobs=1, random_state=SEED, **p),
-           {"n_estimators": [100, 200, 500], "max_depth": [None, 5, 10, 20],
-            "min_samples_leaf": [1, 2, 5], "max_features": ["sqrt", "log2", 0.5]}),
     "XGBoost": (_xgb, {"n_estimators": [100, 300, 500], "max_depth": [3, 5, 7],
                        "learning_rate": [0.01, 0.05, 0.1, 0.2],
                        "subsample": [0.7, 0.85, 1.0], "colsample_bytree": [0.7, 0.85, 1.0]}),
@@ -142,7 +135,7 @@ REGISTRY = {
     "int:pignistic": (_intermediate(weight="none", target="pignistic"), INT_SPACE),
 }
 
-BASELINES = ["SVM", "RF", "XGBoost", "LightGBM", "CatBoost", "NB", "KNN", "NF-RVFL", "ANFIS",
+BASELINES = ["XGBoost", "LightGBM", "CatBoost", "NB", "KNN", "NF-RVFL", "ANFIS",
              "GBTSVM", "TRKM", "RVFL", "IFRVFLC"]
 MAIN_MODELS = BASELINES + ["RW-IFRVFL"]
 ABLATION_MODELS = [m for m in REGISTRY if m.split(":")[0] in ("abl", "comp", "int")]
@@ -165,7 +158,7 @@ for _p, _values in SENS_SWEEPS.items():
             {c: [x] for c, x in _cfg.items()})
         SENS_MODELS.append(f"sens:{_p}={_v:g}")
 
-CAPPED = {"SVM": 20000, "TRKM": 8000, "ANFIS": 20000, "GBTSVM": 20000}
+CAPPED = {"TRKM": 8000, "ANFIS": 20000, "GBTSVM": 20000}
 _TIED = {"GBTSVM": [("d1", "d2")], "TRKM": [("eta1", "eta2"), ("lambd1", "lambd2")]}
 
 

@@ -40,7 +40,7 @@ def _read_keel(path):
 def _raw(name):
     p = lambda f: os.path.join(DATA_DIR, f)
     if name == "wisconsin":
-        df = pd.read_csv(p("wisonsin.csv")).drop(columns=["id", "Unnamed: 32"], errors="ignore")
+        df = pd.read_csv(p("wisconsin.csv")).drop(columns=["id", "Unnamed: 32"], errors="ignore")
         return df.drop(columns="diagnosis"), df["diagnosis"], []
     if name == "ionosphere":
         df = pd.read_csv(p("ionosphere.data"), header=None)

@@ -1,0 +1,13 @@
+model,label_noise,recall_smaller,recall_larger
+Consensus ensemble (r3),0.0,73.30094,90.518011
+Consensus ensemble (r3),0.05,73.611788,90.283429
+Consensus ensemble (r3),0.1,72.205751,90.337911
+Consensus ensemble (r3),0.2,71.239182,89.54879
+Consensus ensemble (r3),0.3,69.953028,86.599191
+Consensus ensemble (r3),0.4,64.678068,81.957203
+Refined ensemble (r3),0.0,73.010136,90.871477
+Refined ensemble (r3),0.05,73.035098,90.324819
+Refined ensemble (r3),0.1,72.04496,90.327796
+Refined ensemble (r3),0.2,70.888692,89.908216
+Refined ensemble (r3),0.3,69.247291,87.799052
+Refined ensemble (r3),0.4,64.370547,83.398083

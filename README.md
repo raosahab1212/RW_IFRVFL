@@ -4,6 +4,12 @@ Please cite the following paper if you are using this code.
 
 Reference: P. Yadav, K. Khan, A. Shakya and A. K. Tiwari, "A Reliability-Weighted Intuitionistic Fuzzy Random Vector Functional-Link Classifier for Robust Binary Classification," Computers & Electrical Engineering (under review).
 
+## Revision 3
+
+The current version of the paper is Revision 3. Its scripts, experiment code and results are in [`revision3/`](revision3/). To write every table and figure of the paper, run `python make_all.py` in `revision3/analysis/`.
+
+The files in the main folder are the code and results of Revision 2, which the sections below describe. Revision 3 uses their datasets, splits and base networks. It adds two ensembles, ten baselines and a wider range for the ridge penalty, and runs the noise experiments on all 14 datasets.
+
 ## Method
 
 Each training sample receives an intuitionistic fuzzy pair: membership μ = (1 − f)·g and non-membership ν = f, where g is the Gaussian similarity of the sample to its class centroid and f is the fraction of its k nearest neighbours with a different label. The fused score S = (1 − α) + α(μ − ν) gives the sample weight |S| and the training target sign(S)·y of a weighted RVFL solved in closed form, β = (ZᵀDZ + λI)⁻¹ZᵀDỹ. α = 0 is the plain RVFL and α = 1/2 is the earlier score weighting (1 + μ − ν)/2.
